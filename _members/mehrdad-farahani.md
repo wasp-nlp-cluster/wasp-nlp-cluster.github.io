@@ -13,16 +13,12 @@ email: mehrdad.farahani@chalmers.se
 scholar_userid: 0raqKZEAAAAJ
 github_username: m3hrdadfi
 linkedin_username: m3hrdadfi
-twitter_username: m3hrdadfi
 website: https://www.m3hrdadfi.me/
 description: >
     Hi There 👋 , I'm Mehrdad Farahani
 
 
-    I am currently in my third year of a PhD program at Chalmers University of Technology, which I began in 2022 under the supervision of Richard Johansson (CTH) and Gabriel Skantze (KTH). My current research focuses on the controllability and interpretability of language models. For nearly a year, I have been working in this area.
-
-
-    As part of my goal to advance research in Conversational AI, I have decided to work on small pieces of this large puzzle. Specifically, I aim to understand how current language models used in conversational AI applications can perceive and comprehend the broader aspects of this complex field by focusing more on language models' controllability and interpretability.
+    A PhD candidate at Chalmers and the University of Gothenburg, working on memory arbitration (including internal behaviors) in LLMs. My work connects mechanistic interpretability and controllability, aiming to understand how models internalize, retrieve, and adapt, and how these processes can be guided in practice. I also have formal training in applied project management for leading collaborative research and engineering efforts.
 ---
 
 
