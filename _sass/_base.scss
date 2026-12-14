@@ -4,6 +4,11 @@
 *::after {
   box-sizing: border-box;
 }
+// always keep the scrollbar's room, so short and long pages are equally wide.
+// (no visible change where scrollbars float over the page)
+html {
+  overflow-y: scroll;
+}
 body {
   display: flex;
   flex-direction: column;
@@ -142,10 +147,6 @@ pre {
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     backdrop-filter: blur(14px) saturate(160%);
   }
-}
-// the home page intro is wider than the text pages; keep the bar in line with it
-.site-header-wide .site-bar {
-  max-width: 1244px;
 }
 .site-brand {
   display: inline-flex;
