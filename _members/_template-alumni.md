@@ -5,7 +5,7 @@ image: # a link to a picture, or leave empty
 position: Docent
 affiliation: Your University
 working_on: One line about your current work
-# up to three of: language, speech, vision, robots, code, science, health, safety
+# up to three of: language, speech, vision, robots, code, neurosymbolic, science, health, safety
 areas: [language]
 state: alumni
 start-date: 2015-09-01

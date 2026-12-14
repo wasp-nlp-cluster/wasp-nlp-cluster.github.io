@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const hash=i=>{const s=Math.sin(i*91.7+13.1)*43758.5453;return s-Math.floor(s)};
-const F=JSON.parse(root.getAttribute('data-fields')).slice(0,8).map(f=>[f.name.toLowerCase(),f.color,f.id]);
+const F=JSON.parse(root.getAttribute('data-fields')).map(f=>[f.name.toLowerCase(),f.color,f.id]);
 const PROMPT=['What','does','this','cluster','work','on','?'];
 let C={};
 /* colors and type come from CSS, so a change of look repaints the model */
@@ -27,12 +27,18 @@ function layout(){
   lens.r=clamp(W*.12,62,Math.min(108,H*.23));
   const tw=Math.min(W-2*m,500)/PROMPT.length;
   toks=PROMPT.map((w,i)=>({w,x:W/2+(i-3)*tw,y:H*.07,width:tw-6}));
-  neurons=[];for(let l=0;l<5;l++)for(let c=0;c<cols;c++)neurons.push({x:m+c*(W-2*m)/(cols-1)+(hash(l*40+c)-.5)*10,y:layerY(l)+(hash(c*7+l)-.5)*14,tint:Math.floor(hash(l*31+c*3)*8)});
-  outs=F.map((_,k)=>({x:m+(k+.5)*(W-2*m)/8,y:H-(thin?(k%2?30:62):40)}));
+  neurons=[];for(let l=0;l<5;l++)for(let c=0;c<cols;c++)neurons.push({x:m+c*(W-2*m)/(cols-1)+(hash(l*40+c)-.5)*10,y:layerY(l)+(hash(c*7+l)-.5)*14,tint:Math.floor(hash(l*31+c*3)*F.length)});
+  /* the area buttons sit in one row, or in as few even rows as their names need */
+  const wide=btns.map(b=>b.offsetWidth),room=W-2*m,all=F.map((_,k)=>k),sum=r=>r.reduce((s,k)=>s+wide[k],0);
+  let rows,count=0;
+  do{const per=Math.ceil(F.length/++count);rows=[];for(let i=0;i<F.length;i+=per)rows.push(all.slice(i,i+per))}
+  while(count<F.length&&rows.some(r=>sum(r)+8*(r.length-1)>room));
+  outs=[];rows.forEach((r,i)=>{const space=(room-sum(r))/r.length;let x=m+space/2;
+    r.forEach(k=>{outs[k]={x:x+wide[k]/2,y:H-36-(rows.length-1-i)*31};x+=wide[k]+space})});
   btns.forEach((b,k)=>{b.style.left=outs[k].x+'px';b.style.top=outs[k].y+'px'});
-  feats=F.map((_,k)=>({x:outs[k].x+(hash(k+5)-.5)*(thin?6:30),y:layerY(k%2?3:2)}));
+  feats=F.map((_,k)=>({x:m+(k+.5)*room/F.length+(hash(k+5)-.5)*(thin?6:30),y:layerY(k%2?3:2)}));
   ropes=F.map((_,k)=>{
-    const t=toks[[0,1,2,3,3,4,5,6][k]],f=feats[k];
+    const t=toks[Math.round(k*(PROMPT.length-1)/(F.length-1))],f=feats[k];
     const top=[[t.x,t.y+14],[lerp(t.x,f.x,.25)+(hash(k)-.5)*90,layerY(0)],[lerp(t.x,f.x,.7)+(hash(k+9)-.5)*70,layerY(1)],[f.x,f.y]];
     const n=14,len=Math.hypot(outs[k].x-f.x,outs[k].y-f.y)*1.04/(n-1);
     const pts=Array.from({length:n},(_,i)=>{const u=i/(n-1),x=lerp(f.x,outs[k].x,u),y=lerp(f.y,outs[k].y,u);return{x,y,px:x,py:y}});
@@ -59,6 +65,7 @@ function physics(){
 }
 const poly=(pts,col,w,upto=1)=>{const n=Math.max(1,Math.ceil((pts.length-1)*upto));g.strokeStyle=col;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(...pts[0]);for(let i=1;i<=n;i++)g.lineTo(...pts[i]);g.stroke()};
 const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const square=(x,y,s,col)=>{g.fillStyle=col;g.fillRect(x-s/2,y-s/2,s,s)};
 const label=(s,x,y,size,col,weight=700)=>{g.font=`${weight} ${size}px ${C.mono}`;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
 
 /* the same model drawn twice: opaque outside the lens, readable inside it */
@@ -77,8 +84,14 @@ function scene(inside){
   });
   if(flow<.6)return;
   feats.forEach((f,k)=>{
-    if(!inside)return dot(f.x,f.y,6.5,C.dot);
-    dot(f.x,f.y,10,off[k]?C.line:F[k][1]);dot(f.x,f.y,3,C.card);
+    const rule=F[k][2]==='neurosymbolic';
+    if(!inside)return rule?square(f.x,f.y,12,C.dot):dot(f.x,f.y,6.5,C.dot);
+    const col=off[k]?C.line:F[k][1];
+    if(rule){
+      /* a rule, drawn crisp among the soft features: two facts lead to one conclusion */
+      for(const side of[-1,1]){poly([[f.x,f.y],[f.x+side*22,f.y+22]],col,2);square(f.x+side*22,f.y+22,10,col)}
+      square(f.x,f.y,18,col);square(f.x,f.y,6,C.card);
+    }else{dot(f.x,f.y,10,col);dot(f.x,f.y,3,C.card)}
     label(off[k]?F[k][0]+' off':F[k][0],f.x,f.y-21,13,off[k]?C.mute:F[k][1],700);
   });
 }
