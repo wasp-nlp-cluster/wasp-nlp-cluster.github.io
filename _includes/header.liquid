@@ -1,8 +1,6 @@
-<header class="site-header">
+<header class="site-header{% if page.url == '/' %} site-header-wide{% endif %}">
   <div class="site-bar">
-    {% if page.url != '/' %}
-      <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    {% endif %}
+    <a class="site-brand" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>{{ site.title }}</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {% assign links = site.pages | where: "nav", true | sort: "nav_order" %}
       {% for link in links %}

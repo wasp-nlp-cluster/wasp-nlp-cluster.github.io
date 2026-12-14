@@ -19,11 +19,6 @@
     margin-top: 22px;
   }
 }
-.cl-name {
-  margin: 0 0 14px;
-  color: var(--cl-accent);
-  font-weight: 700;
-}
 .cl-lead {
   margin: 14px 0 0;
   max-width: 34ch;
@@ -136,7 +131,7 @@
   max-width: $max-width;
   margin: 0 auto;
   padding: 104px 18px 0;
-  scroll-margin-top: 64px;
+  scroll-margin-top: 80px;
 
   h2 {
     margin-bottom: 10px;

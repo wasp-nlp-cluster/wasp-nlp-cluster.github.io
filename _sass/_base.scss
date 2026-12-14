@@ -113,68 +113,156 @@ pre {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--cl-line);
-  background: var(--cl-bg);
+  padding: 10px 18px 0;
+  pointer-events: none;
 }
 .site-bar {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   max-width: $max-width;
   min-height: 56px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 6px 10px 6px 20px;
+  border: 1px solid var(--cl-line);
+  border-radius: 30px;
+  pointer-events: auto;
+  box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.45);
+
+  // the frosted layer sits behind, so the menu and the look panel are not clipped by it
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--cl-card);
+    background: color-mix(in srgb, var(--cl-card) 82%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+}
+// the home page intro is wider than the text pages; keep the bar in line with it
+.site-header-wide .site-bar {
+  max-width: 1244px;
 }
 .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   color: var(--cl-ink);
-  font-size: 1.15rem;
+  font-family: var(--cl-display);
+  font-weight: var(--cl-weight);
+  letter-spacing: var(--cl-track);
+  font-size: 1.08rem;
   white-space: nowrap;
+
+  &:hover {
+    text-decoration: none;
+  }
+  // a small lens, after the one on the home page
+  &::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--cl-accent);
+    border-radius: 50%;
+  }
 }
 .site-nav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 2px 18px;
+  gap: 2px;
   margin-left: auto;
 
   a {
+    position: relative;
+    padding: 8px 13px;
+    border-radius: 99px;
     color: var(--cl-ink);
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
+    transition: transform 0.14s $cl-ease;
 
-    &[aria-current="page"] {
-      color: var(--cl-accent);
+    &:hover {
+      text-decoration: none;
     }
+    &:active {
+      transform: scale(0.96);
+    }
+    &[aria-current="page"] {
+      background: var(--cl-ink);
+      color: var(--cl-card);
+    }
+  }
+}
+// the highlight that follows the mouse from link to link (see nav.js)
+.site-glide {
+  position: absolute;
+  inset: 0;
+  background: var(--cl-tint);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    clip-path 0.22s $cl-ease,
+    opacity 0.15s ease;
+
+  &.on {
+    opacity: 1;
   }
 }
 .site-menu {
   display: none;
-  width: 40px;
-  height: 34px;
+  flex: none;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--cl-field);
+  border-radius: 50%;
+  background: var(--cl-card);
   color: var(--cl-ink);
   cursor: pointer;
 
-  span,
-  span::before,
-  span::after {
-    content: "";
+  span {
     display: block;
-    width: 22px;
-    height: 2px;
+    position: relative;
+    width: 16px;
+    height: 10px;
     margin: 0 auto;
-    background: currentColor;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.18s $cl-ease;
+    }
+    &::before {
+      top: 0;
+    }
+    &::after {
+      bottom: 0;
+    }
   }
-  span::before {
-    transform: translateY(-7px);
-  }
-  span::after {
-    transform: translateY(5px);
+  &[aria-expanded="true"] span {
+    &::before {
+      transform: translateY(4px) rotate(45deg);
+    }
+    &::after {
+      transform: translateY(-4px) rotate(-45deg);
+    }
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .js {
     .site-menu {
       display: block;
@@ -182,26 +270,48 @@ pre {
     #cl-look-slot {
       margin-left: auto;
     }
+    .site-glide {
+      display: none;
+    }
     .site-nav {
       position: absolute;
-      top: 100%;
+      top: calc(100% + 8px);
       right: 0;
       left: 0;
-      display: none;
       flex-direction: column;
-      gap: 0;
       margin: 0;
-      padding: 6px 18px 12px;
-      border-bottom: 1px solid var(--cl-line);
-      background: var(--cl-bg);
+      padding: 8px;
+      border: 1px solid var(--cl-line);
+      border-radius: 22px;
+      background: var(--cl-card);
+      box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97);
+      transform-origin: top right;
+      transition:
+        opacity 0.18s $cl-ease,
+        transform 0.18s $cl-ease,
+        visibility 0.18s;
 
       &.open {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
       }
       a {
-        padding: 9px 0;
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-size: 1rem;
       }
     }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-glide,
+  .js .site-nav {
+    transition: none;
+    transform: none;
   }
 }
 .site-footer {

@@ -107,12 +107,12 @@ function tell(){
 function ablate(k){off[k]=!off[k];btns[k].setAttribute('aria-pressed',off[k]);
   const p=ropes[k].pts.at(-1);if(off[k]){p.px=p.x+(k%2?16:-16);p.py=p.y+6}
   lens.user=true;lens.tx=feats[k].x;lens.ty=feats[k].y;tell()}
-function replay(){T=calm?9000:0;off=F.map(()=>false);lens.user=false;lens.x=-300;btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.add('cl-wait')});$('#cl-cap').textContent='';layout()}
-$('#cl-replay').onclick=replay;
+
 
 const at=e=>{const r=cv.getBoundingClientRect();lens.tx=e.clientX-r.left;lens.ty=e.clientY-r.top;lens.user=true};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);lens.held=true;const fresh=lens.x<-200;at(e);if(fresh){lens.x=lens.tx;lens.y=lens.ty}};
-cv.onpointermove=e=>{if(lens.held||e.pointerType==='mouse')at(e)};
+/* the lens stays where it was put: it only moves while the pointer is pressed */
+cv.onpointermove=e=>{if(lens.held)at(e)};
 cv.onpointerup=cv.onpointercancel=()=>lens.held=false;
 
 let shown=false;
