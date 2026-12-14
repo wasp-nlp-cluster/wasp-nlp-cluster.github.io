@@ -31,8 +31,9 @@
       chosen[pair[0]] = saved;
   });
 
-  var box = document.createElement("div");
-  box.className = "cl-look";
+  var box = document.querySelector(".cl-look");
+  if (!box) return;
+  var toggle = box.querySelector(".cl-look-toggle");
   var panel = document.createElement("div");
   panel.className = "cl-look-panel";
   function group(title, kind, items) {
@@ -65,12 +66,6 @@
     return row;
   }
   var rows = { font: group("Fonts", "font", fonts), color: group("Colors", "color", colors) };
-  var toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "cl-look-toggle";
-  toggle.innerHTML = '<span aria-hidden="true">Aa</span><i aria-hidden="true"></i>';
-  toggle.setAttribute("aria-haspopup", "true");
-  toggle.setAttribute("aria-expanded", "false");
   /* fetch the fonts when the panel opens, so a pick does not jump from a stand-in font */
   var warmed = false;
   function warm() {
@@ -124,10 +119,6 @@
     announce();
     document.fonts.ready.then(announce);
   }
-  box.appendChild(toggle);
   box.appendChild(panel);
-  var bar = document.getElementById("cl-look-slot");
-  if (!bar) return;
-  bar.appendChild(box);
   apply();
 })();

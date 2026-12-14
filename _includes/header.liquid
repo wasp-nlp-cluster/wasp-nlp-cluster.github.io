@@ -9,7 +9,12 @@
         <a href="{{ link.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ link.title }}</a>
       {% endfor %}
     </nav>
-    <div id="cl-look-slot"></div>
+    <!-- in the page itself, not added by script, so it is there from the first frame of every page -->
+    <div id="cl-look-slot">
+      <div class="cl-look">
+        <button class="cl-look-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Fonts and colors"><span aria-hidden="true">Aa</span><i aria-hidden="true"></i></button>
+      </div>
+    </div>
     <button class="site-menu" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
   </div>
 </header>
