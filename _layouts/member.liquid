@@ -6,10 +6,10 @@ layout: default
   <div class="row">
     <div class="col-md-4 text-center">
       {% if page.image %}
-        <img src="{% if page.image %}{{ page.image | relative_url }}{% else %}{{ 'assets/templates/profile.png' | relative_url }}{% endif %}" alt="{{ page.fullname }}" class="rounded-circle mb-4" style="width: 128px; height: 128px;">
+        <img src="{% if page.image contains '://' %}{{ page.image }}{% else %}{{ page.image | relative_url }}{% endif %}" alt="{{ page.fullname }}" class="rounded-circle mb-4" style="width: 128px; height: 128px;">
       {% endif %}
       <h2>{{ page.fullname }}</h2>
-      <p><strong>{{ page.position }}</strong></p>
+      <p><strong>{{ page.position }}</strong>{% if page.affiliation %}<br>{{ page.affiliation }}{% endif %}</p>
       <p><small>{{ page.pronouns }}</small></p>
       <div class="social-links d-flex justify-content-center mt-3">
         {% if page.email %}
@@ -33,6 +33,18 @@ layout: default
       </div>
     </div>
     <div class="col-md-8">
+      {% if page.working_on %}
+        <h3>Working on</h3>
+        <p>{{ page.working_on | escape }}</p>
+      {% endif %}
+      {% if page.areas %}
+        <p>
+          {% for id in page.areas %}
+            {% assign field = site.data.fields | where: "id", id | first %}
+            {% if field %}<span class="badge badge-light border">{{ field.name }}</span>{% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
       <h3>About</h3>
       <p>{{ page.description | markdownify }}</p>
       <hr class="mb-5">

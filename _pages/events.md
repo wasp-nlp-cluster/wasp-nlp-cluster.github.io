@@ -1,95 +1,95 @@
 ---
 layout: default
 title: Events
-long_title: WASP NLP Cluster Events
 permalink: /events/
-description: >
-  Here, you will find all the information you need about our regular events, as well as guidelines on how to host your own event.
+description: Cluster events, and how to host your own.
 nav: true
 nav_order: 2
 display_categories: [Workshop, Regular Meeting, Reading Group, Conference, Study Trip]
 ---
 
-<section class="jumbotron text-center unshadow bg-light">
-  <div class="container">
-    <h1 class="display-4">{{ page.long_title }}</h1>
-    <p class="lead text-muted">{{ page.description }}</p>
-  </div>
-</section>
+{% assign upcoming_events = site.data.upcoming_events | sort: 'start' %}
+{% assign previous_events = site.data.previous_events | sort: 'start' | reverse %}
 
-<div class="container">
-  {% assign upcoming_events = site.data.upcoming_events | sort: 'start' %}
-  {% assign previous_events = site.data.previous_events | sort: 'start' | reverse %}
+<div class="cl-page">
+  <header class="cl-head">
+    <h1>Meet, read, build.</h1>
+    <p>Cluster events, and how to host your own.</p>
+    <a class="cl-btn cl-btn-main" href="#host">Host an event</a>
+  </header>
 
-  {% if upcoming_events.size == 0 %}
-    <div class="alert alert-info text-center">No upcoming events scheduled at this time.</div>
-  {% else %}
-    <section class="upcoming-events mb-5">
-      <h2 class="mb-4">Upcoming Events</h2>
-      <div class="card-columns">
+  <section class="cl-block">
+    <h2>Coming up</h2>
+    {% if upcoming_events.size > 0 %}
+      <ul class="cl-events">
         {% for event in upcoming_events %}
-          <div class="card mb-3 shadow-sm">
-            {% if event.image %}
-              <div class="text-center">
-                <img src="{{ event.image | relative_url }}" alt="{{ event.title }}" class="img-fluid rounded-circle mb-3" style="width: 128px; height: 128px;">
-              </div>
-            {% endif %}
-            <div class="card-body">
-              <h5 class="card-title">
-                <a href="{{ event.url | relative_url }}" class="text-decoration-none">{{ event.title }}</a>
-              </h5>
-              <p class="card-text">
-                <span class="badge badge-primary">{{ event.category }}</span><br>
-                <strong>Date:</strong> {{ event.start | date: "%B %d, %Y %H:%M %Z" }}<br>
-                <strong>Host:</strong> {{ event.host }}<br>
-                <strong>Location:</strong> {{ event.location_type }} - {{ event.location }}
-              </p>
-              <p class="card-text">{{ event.short_description }}</p>
-            </div>
-          </div>
+          <li class="cl-reveal">
+            <a href="{{ event.url | relative_url }}">
+              <time><b>{{ event.start | date: "%-d" }}</b>{{ event.start | date: "%b %Y" }}</time>
+              <span>
+                <strong>{{ event.title }}</strong>
+                <small>{{ event.category }}, {{ event.start | date: "%H:%M" }}. {{ event.location_type }}{% if event.location %}: {{ event.location }}{% endif %}{% if event.host %}. Hosted by {{ event.host }}{% endif %}</small>
+                {% if event.short_description %}<em>{{ event.short_description }}</em>{% endif %}
+              </span>
+            </a>
+          </li>
         {% endfor %}
+      </ul>
+    {% else %}
+      <div class="cl-blank cl-reveal">
+        <strong>Nothing is scheduled yet.</strong>
+        <p>A paper you want to discuss is enough for a reading group.</p>
       </div>
-    </section>
-  {% endif %}
+    {% endif %}
+  </section>
 
   {% if previous_events.size > 0 %}
-    <section class="past-events mb-5">
-      <h2 class="mb-4">Past Events</h2>
-      <div style="max-height: 300px; overflow-y: auto;">
-        <ul class="list-group">
-          {% for event in previous_events %}
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-              <a href="{{ event.url | relative_url }}" class="text-decoration-none">
-                <h6 class="mb-1">{{ event.title }}</h6>
-                <small>
-                  <span class="badge badge-secondary">{{ event.category }}</span>
-                  {{ event.start | date: "%B %d, %Y %H:%M %Z" }}
-                </small>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
+    <section class="cl-block">
+      <h2>Already happened</h2>
+      <ul class="cl-list">
+        {% for event in previous_events %}
+          <li><a href="{{ event.url | relative_url }}"><span>{{ event.title }}</span><small>{{ event.category }}, {{ event.start | date: "%-d %b %Y" }}</small></a></li>
+        {% endfor %}
+      </ul>
     </section>
   {% endif %}
 
-  <!-- How to Host an Event Section -->
-  <section id="how-to-host" class="my-5">
-    <h2 class="mb-4">How to Host an Event</h2>
-    <p>Hosting an event is a best way to share your research and connect with others in the cluster. Here’s how you can make it happen:</p>
-    <ul>
-      <li><strong>Choose a Date:</strong> Talk with other members to decide a date and time that is suitable for everyone.</li>
-      <li><strong>Submit Your Event Details:</strong> Fill out the <a href="#">Event Hosting Form</a> with all the info about your event so we can spread the word.</li>
-      <li><strong>Host the Event:</strong> On the day of the event, ensure you have all your materials ready and that the meeting platform (e.g., Zoom, Teams) is set up.</li>
-    </ul>
-  </section>
-
-  <!-- Event Resources Section -->
-  <section id="event-resources" class="my-5">
-    <h2 class="mb-4">Event Resources</h2>
-    <ul>
-      <li><a href="#">Tools and Libraries</a></li>
-      <li><a href="#">Presentation Templates</a></li>
-    </ul>
+  <section class="cl-block" id="host">
+    <h2>Host an event</h2>
+    <p class="cl-sub">Agree a date with the others, fill this in, and GitHub opens with the event file ready. It is listed once a maintainer merges your pull request.</p>
+    <div class="cl-host">
+      <form class="cl-form" id="cl-event" novalidate data-repo="{{ site.cluster_repo }}" data-branch="{{ site.cluster_branch }}">
+        <fieldset class="cl-wide">
+          <legend>What kind?</legend>
+          <div class="cl-chips">
+            {% for category in page.display_categories %}
+              <label><input type="radio" name="category" value="{{ category }}" {% if category == 'Reading Group' %}checked{% endif %}><span>{{ category }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <label class="cl-wide">Title<input name="title" maxlength="90"></label>
+        <label>Date<input name="date" type="date"></label>
+        <div class="cl-pair">
+          <label>From<input name="from" type="time" value="13:00"></label>
+          <label>To<input name="to" type="time" value="14:00"></label>
+        </div>
+        <label>Where
+          <select name="location_type"><option>Online</option><option>In person</option><option>Hybrid</option></select>
+        </label>
+        <label>Room or link<input name="location" maxlength="120"></label>
+        <label class="cl-wide">Your name<input name="host" autocomplete="name" maxlength="80"></label>
+        <label class="cl-wide">One line about it<input name="short_description" maxlength="160"></label>
+        <p class="cl-wide cl-error" role="alert"></p>
+        <div class="cl-wide cl-actions"><button class="cl-btn cl-btn-main" type="submit">Continue on GitHub</button></div>
+      </form>
+      <aside class="cl-ticket" id="cl-ticket" aria-hidden="true">
+        <time><b data-t="day">?</b><span data-t="month">Pick a date</span></time>
+        <p data-t="category">Reading Group</p>
+        <strong data-t="title">Your event</strong>
+        <p data-t="when">13:00 to 14:00, Online</p>
+        <p data-t="host">Hosted by you</p>
+      </aside>
+    </div>
   </section>
 </div>
+<script src="{{ '/assets/js/cluster/pages.js' | relative_url | bust_file_cache }}"></script>

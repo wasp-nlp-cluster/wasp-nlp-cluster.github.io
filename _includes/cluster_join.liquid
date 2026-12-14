@@ -1,0 +1,32 @@
+<p class="cl-sub">Fill this in and GitHub opens with your profile file ready. Choose <em>Propose new file</em>, then open the pull request. It appears here once a maintainer merges it. You need a free GitHub account.{% if site.join_form_url %} No GitHub? <a href="{{ site.join_form_url }}">Use the form instead</a>.{% endif %}</p>
+<form class="cl-form" id="cl-join" novalidate data-repo="{{ site.cluster_repo }}" data-branch="{{ site.cluster_branch }}">
+  <label>Name<input name="fullname" autocomplete="name" required maxlength="80"></label>
+  <label>Position
+    <select name="position">
+      <option>PhD Student</option>
+      <option>Industrial PhD Student</option>
+      <option>Postdoc</option>
+      <option>Faculty</option>
+      <option>Researcher</option>
+    </select>
+  </label>
+  <label>University or company<input name="affiliation" autocomplete="organization" required maxlength="80"></label>
+  <label>Academic email (optional, shown publicly)<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+  <label class="cl-wide">What are you working on?<input name="working_on" required maxlength="140" placeholder="One line, in your own words"></label>
+  <fieldset class="cl-wide">
+    <legend>Your areas (up to three)</legend>
+    <div class="cl-chips">
+      {% for field in site.data.fields %}
+        <label><input type="checkbox" name="areas" value="{{ field.id }}"><span>{{ field.name }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <label class="cl-wide">GitHub username (optional, its picture becomes your avatar)<input name="github_username" maxlength="39" autocapitalize="off" spellcheck="false"></label>
+  <p class="cl-wide cl-error" role="alert"></p>
+  <div class="cl-wide cl-actions">
+    <button class="cl-btn cl-btn-main" type="submit">Continue on GitHub</button>
+    <button class="cl-btn" type="button" id="cl-preview">Preview my file</button>
+  </div>
+  <div class="cl-wide cl-file" id="cl-file" hidden></div>
+</form>
+<script src="{{ '/assets/js/cluster/join.js' | relative_url | bust_file_cache }}"></script>

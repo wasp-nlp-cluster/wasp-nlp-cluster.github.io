@@ -3,6 +3,10 @@ layout: member
 fullname: Emily Johnson
 image: assets/templates/profile.png
 position: Docent
+affiliation: Your University
+working_on: One line about your current work
+# up to three of: language, speech, vision, robots, code, science, health, safety
+areas: [language]
 state: alumni
 start-date: 2015-09-01
 end-date: 2020-06-30

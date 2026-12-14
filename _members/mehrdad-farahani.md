@@ -5,6 +5,8 @@ image: https://github.com/m3hrdadfi.png
 position: PhD Student
 affiliation: Chalmers
 state: current
+working_on: Controllability and interpretability of language models
+areas: [language, safety]
 start-date: 2022-01-11
 pronouns: he/him
 email: mehrdad.farahani@chalmers.se

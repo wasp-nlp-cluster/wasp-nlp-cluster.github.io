@@ -5,6 +5,8 @@ image:
 position: PhD Student
 affiliation: KTH
 state: current
+working_on: Backchannel recognition and prediction in conversational AI
+areas: [speech, language]
 start-date: 2022-02-01
 pronouns: she/her
 email: liviaq@kth.se

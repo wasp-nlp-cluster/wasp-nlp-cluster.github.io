@@ -1,0 +1,26 @@
+{% comment %} Member tiles, all the same size. Data comes from the files in _members/. {% endcomment %}
+<div class="cl-chips" role="group" aria-label="Filter members by area">
+  <button type="button" data-filter="" aria-pressed="true">Everyone</button>
+  {% for field in site.data.fields %}
+    <button type="button" data-filter="{{ field.id }}" aria-pressed="false">{{ field.name }}</button>
+  {% endfor %}
+</div>
+<ul class="cl-members">
+  {% for member in include.members %}
+    <li data-areas="{{ member.areas | join: ' ' | escape }}">
+      <a href="{{ member.url | relative_url }}">
+        {% if member.image and member.image != "" %}
+          <img src="{% if member.image contains '://' %}{{ member.image | escape }}{% else %}{{ member.image | relative_url }}{% endif %}" alt="" width="56" height="56" loading="lazy">
+        {% else %}
+          <span class="cl-initial" aria-hidden="true">{{ member.fullname | slice: 0 | escape }}</span>
+        {% endif %}
+        <strong>{{ member.fullname | escape }}</strong>
+        <span>{{ member.position | escape }}{% if member.affiliation %}, {{ member.affiliation | escape }}{% endif %}</span>
+        {% if member.working_on %}<em>{{ member.working_on | escape }}</em>{% endif %}
+      </a>
+    </li>
+  {% endfor %}
+  <li class="cl-add"><a href="{{ '/#join' | relative_url }}"><span class="cl-initial" aria-hidden="true">+</span><strong>Your name here</strong><span>Add yourself</span></a></li>
+</ul>
+<p class="cl-empty" data-empty hidden>Nobody has listed this area yet.</p>
+<script src="{{ '/assets/js/cluster/members.js' | relative_url | bust_file_cache }}"></script>

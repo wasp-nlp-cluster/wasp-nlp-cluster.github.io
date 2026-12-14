@@ -3,6 +3,10 @@ layout: member
 fullname: Michael Brown
 image: assets/templates/profile.png
 position: Research Fellow
+affiliation: Your University
+working_on: One line about your current work
+# up to three of: language, speech, vision, robots, code, science, health, safety
+areas: [language]
 state: current
 start-date: 2022-01-15
 pronouns: he/him

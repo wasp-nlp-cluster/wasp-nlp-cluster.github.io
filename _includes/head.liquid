@@ -1,3 +1,12 @@
+<script>
+  /* apply the saved look before first paint */
+  try {
+    ["font", "color"].forEach(function (kind) {
+      var v = localStorage.getItem("cl-" + kind);
+      if (v) document.documentElement.setAttribute("data-" + kind, v);
+    });
+  } catch (e) {}
+</script>
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
