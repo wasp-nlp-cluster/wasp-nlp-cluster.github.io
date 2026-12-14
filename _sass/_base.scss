@@ -188,33 +188,15 @@ pre {
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
-    transition: transform 0.14s $cl-ease;
 
     &:hover {
+      background: var(--cl-tint);
       text-decoration: none;
-    }
-    &:active {
-      transform: scale(0.96);
     }
     &[aria-current="page"] {
       background: var(--cl-ink);
       color: var(--cl-card);
     }
-  }
-}
-// the highlight that follows the mouse from link to link (see nav.js)
-.site-glide {
-  position: absolute;
-  inset: 0;
-  background: var(--cl-tint);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    clip-path 0.22s $cl-ease,
-    opacity 0.15s ease;
-
-  &.on {
-    opacity: 1;
   }
 }
 .site-menu {
@@ -245,7 +227,6 @@ pre {
       height: 2px;
       border-radius: 2px;
       background: currentColor;
-      transition: transform 0.18s $cl-ease;
     }
     &::before {
       top: 0;
@@ -271,9 +252,6 @@ pre {
     #cl-look-slot {
       margin-left: auto;
     }
-    .site-glide {
-      display: none;
-    }
     .site-nav {
       position: absolute;
       top: calc(100% + 8px);
@@ -286,19 +264,10 @@ pre {
       border-radius: 22px;
       background: var(--cl-card);
       box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(0.97);
-      transform-origin: top right;
-      transition:
-        opacity 0.18s $cl-ease,
-        transform 0.18s $cl-ease,
-        visibility 0.18s;
+      display: none;
 
       &.open {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
+        display: flex;
       }
       a {
         padding: 12px 14px;
@@ -306,13 +275,6 @@ pre {
         font-size: 1rem;
       }
     }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-glide,
-  .js .site-nav {
-    transition: none;
-    transform: none;
   }
 }
 .site-footer {
@@ -419,11 +381,18 @@ pre {
     navigation: auto;
   }
 }
-// the dark pill slides from the old page to the new one
-@media (min-width: 1021px) and (prefers-reduced-motion: no-preference) {
-  .site-nav a[aria-current="page"] {
-    view-transition-name: nav-current;
+// the menu is left out of the page fade: it changes at once
+@media (min-width: 1021px) {
+  .site-nav {
+    view-transition-name: site-nav;
   }
+}
+:root:not(.cl-switching)::view-transition-old(site-nav) {
+  display: none;
+}
+:root:not(.cl-switching)::view-transition-group(site-nav),
+:root:not(.cl-switching)::view-transition-new(site-nav) {
+  animation: none;
 }
 ::view-transition {
   pointer-events: none;
