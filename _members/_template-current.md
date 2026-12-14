@@ -9,6 +9,8 @@ working_on: One line about your current work
 areas: [language]
 state: current
 start-date: 2022-01-15
+# Optional: delete every line below that you do not want on your card.
+# (The example values would be published as they are.)
 pronouns: he/him
 email: michael.brown@example.com
 scholar_userid: P7q2vXcAAAAJ

@@ -375,6 +375,19 @@
   .cl-chips {
     margin: 8px 0 0;
   }
+  .cl-more {
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--cl-accent);
+    }
+    > div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+      margin-top: 16px;
+    }
+  }
   .cl-file {
     font-family: monospace;
     padding: 16px;
@@ -430,7 +443,8 @@
   }
 }
 @media (max-width: 640px) {
-  .cl-form {
+  .cl-form,
+  .cl-form .cl-more > div {
     grid-template-columns: 1fr;
   }
   .cl-out {

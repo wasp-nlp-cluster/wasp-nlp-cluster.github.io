@@ -25,16 +25,38 @@
       .replace(/^-+|-+$/g, "");
     return s || "new-member";
   }
+  /* people paste either a whole profile link or just the name in it */
+  var profiles = {
+    scholar: { key: "scholar_userid", from: /[?&]user=([\w-]+)/, ok: /^[\w-]{8,20}$/, say: "Paste your Google Scholar profile link, or the ID after user= in it." },
+    linkedin: { key: "linkedin_username", from: /linkedin\.com\/in\/([^\/?#]+)/i, ok: /^[^\s\/:?#.]{2,100}$/, say: "Paste your LinkedIn profile link, or your username there." },
+    twitter: { key: "twitter_username", from: /(?:twitter|x)\.com\/@?(\w+)/i, ok: /^\w{1,15}$/, say: "Paste your X profile link, or your username there." },
+  };
+  function handle(name) {
+    var found = value(name).match(profiles[name].from);
+    return found ? found[1] : value(name).replace(/^@/, "");
+  }
+  function link(name) {
+    var text = value(name);
+    return !text || /^https?:\/\//i.test(text) ? text : "https://" + text;
+  }
   function file() {
     var github = value("github_username");
     var lines = ["---", "layout: member", "fullname: " + quote(value("fullname")), "position: " + quote(value("position")), "affiliation: " + quote(value("affiliation")), "state: current"];
-    if (value("email")) lines.push("email: " + quote(value("email")));
-    lines.push("working_on: " + quote(value("working_on")));
-    lines.push("areas: [" + areas().join(", ") + "]");
-    if (github) {
-      lines.push("github_username: " + quote(github));
-      lines.push("image: " + quote("https://github.com/" + github + ".png"));
+    /* everything below is optional: a line is written only when it was filled in */
+    function add(key, text) {
+      if (text) lines.push(key + ": " + quote(text));
     }
+    add("email", value("email"));
+    add("working_on", value("working_on"));
+    if (areas().length) lines.push("areas: [" + areas().join(", ") + "]");
+    add("pronouns", value("pronouns"));
+    add("website", link("website"));
+    Object.keys(profiles).forEach(function (name) {
+      add(profiles[name].key, handle(name));
+    });
+    add("github_username", github);
+    add("image", link("image") || (github && "https://github.com/" + github + ".png"));
+    add("description", value("description"));
     lines.push("---", "");
     return lines.join("\n");
   }
@@ -44,6 +66,14 @@
     if (value("email") && !form.elements.email.checkValidity()) return ["email", "That email address does not look right."];
     if (!value("working_on")) return ["working_on", "Say in one line what you are working on."];
     if (value("github_username") && !/^[a-z0-9-]{1,39}$/i.test(value("github_username"))) return ["github_username", "A GitHub username has only letters, numbers and hyphens."];
+    var urls = ["website", "image"];
+    for (var i = 0; i < urls.length; i++) {
+      if (value(urls[i]) && !/^https?:\/\/[^\s\/]+\.[^\s]+$/i.test(link(urls[i]))) return [urls[i], "That link does not look right."];
+    }
+    var names = Object.keys(profiles);
+    for (var j = 0; j < names.length; j++) {
+      if (value(names[j]) && !profiles[names[j]].ok.test(handle(names[j]))) return [names[j], profiles[names[j]].say];
+    }
     return null;
   }
   function refresh() {
@@ -69,7 +99,10 @@
     var bad = problem();
     if (bad) {
       error.textContent = bad[1];
-      form.elements[bad[0]].focus();
+      var field = form.elements[bad[0]];
+      var more = field.closest("details");
+      if (more) more.open = true;
+      field.focus();
       return;
     }
     var url =

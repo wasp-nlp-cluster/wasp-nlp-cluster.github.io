@@ -14,7 +14,7 @@
   <label>Academic email (optional, shown publicly)<input name="email" type="email" autocomplete="email" maxlength="120"></label>
   <label class="cl-wide">What are you working on?<input name="working_on" required maxlength="140" placeholder="One line, in your own words"></label>
   <fieldset class="cl-wide">
-    <legend>Your areas (up to three)</legend>
+    <legend>Your areas (optional, up to three)</legend>
     <div class="cl-chips">
       {% for field in site.data.fields %}
         <label><input type="checkbox" name="areas" value="{{ field.id }}"><span>{{ field.name }}</span></label>
@@ -22,6 +22,18 @@
     </div>
   </fieldset>
   <label class="cl-wide">GitHub username (optional, its picture becomes your avatar)<input name="github_username" maxlength="39" autocapitalize="off" spellcheck="false"></label>
+  <details class="cl-wide cl-more">
+    <summary>More about you (all optional, shown publicly)</summary>
+    <div>
+      <label>Pronouns<input name="pronouns" maxlength="30" placeholder="she/her, he/him, they/them"></label>
+      <label>Website<input name="website" inputmode="url" autocomplete="url" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>Google Scholar (profile link or ID)<input name="scholar" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>LinkedIn (profile link or username)<input name="linkedin" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>X (profile link or username)<input name="twitter" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>Picture link (instead of your GitHub picture)<input name="image" inputmode="url" maxlength="300" autocapitalize="off" spellcheck="false"></label>
+      <label class="cl-wide">About you<textarea name="description" rows="5" maxlength="1200"></textarea></label>
+    </div>
+  </details>
   <p class="cl-wide cl-error" role="alert"></p>
   <div class="cl-wide cl-actions">
     <button class="cl-btn cl-btn-main" type="submit">Continue on GitHub</button>

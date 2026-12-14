@@ -10,6 +10,8 @@ areas: [language]
 state: alumni
 start-date: 2015-09-01
 end-date: 2020-06-30
+# Optional: delete every line below that you do not want on your card.
+# (The example values would be published as they are.)
 pronouns: she/her
 email: emily.johnson@example.com
 scholar_userid: Z0a9vXcAAAAJ
