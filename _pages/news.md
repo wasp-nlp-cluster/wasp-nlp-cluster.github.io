@@ -9,11 +9,19 @@ nav: true
 nav_order: 1
 ---
 
-<section class="jumbotron text-center unshadow bg-light">
-  <div class="container">
-    <h1 class="display-4">{{ page.long_title }}</h1>
-    <p class="lead text-muted">{{ page.description }}</p>
-  </div>
-</section>
-
-{% include news.liquid %}
+<div class="cl-page">
+  <header class="cl-head">
+    <h1>{{ page.long_title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+  {% assign items = site.news | sort: "date" | reverse %}
+  {% if items.size > 0 %}
+    <ul class="cl-list">
+      {% for item in items %}
+        <li><a href="{{ item.url | relative_url }}"><span>{{ item.title }}</span><small>{{ item.date | date: "%-d %b %Y" }}</small></a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="cl-empty">No news yet.</p>
+  {% endif %}
+</div>

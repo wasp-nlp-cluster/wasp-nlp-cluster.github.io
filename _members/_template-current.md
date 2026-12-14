@@ -1,10 +1,16 @@
 ---
 layout: member
 fullname: Michael Brown
-image: assets/templates/profile.png
+image: # a link to a picture, or leave empty
 position: Research Fellow
+affiliation: Your University
+working_on: One line about your current work
+# up to three of: language, speech, vision, robots, code, neurosymbolic, science, health, safety
+areas: [language]
 state: current
 start-date: 2022-01-15
+# Optional: delete every line below that you do not want on your card.
+# (The example values would be published as they are.)
 pronouns: he/him
 email: michael.brown@example.com
 scholar_userid: P7q2vXcAAAAJ

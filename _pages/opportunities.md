@@ -1,82 +1,44 @@
 ---
 layout: default
 title: Collaboration and Contribute
-long_title: Collaboration Opportunities and How to Contribute
 permalink: /opportunities/
-description: >
-  Explore how you can collaborate with the WASP NLP Cluster and contribute to our ongoing projects and initiatives.
+description: How to collaborate with the WASP NLP Cluster, and how to contribute.
 nav: true
 nav_order: 5
 ---
 
-<section class="jumbotron text-center bg-light">
-  <div class="container">
-    <h1 class="display-4">{{ page.long_title }}</h1>
-    <p class="lead text-muted">{{ page.description }}</p>
-  </div>
-</section>
+<div class="cl-page">
+  <header class="cl-head">
+    <h1>Plug into the cluster.</h1>
+    <p>For researchers, students and industry partners. Pick what you came for.</p>
+  </header>
 
-<div class="container">
-  <div class="row">
-    <!-- Collaboration Opportunities Section -->
-    <div class="col-md-6 mb-4">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h4 class="card-title"><i class="fas fa-handshake"></i> Collaboration Opportunities</h4>
-          <p class="card-text">
-            The WASP NLP Cluster is offering many opportunities for collaboration with researchers, students, and industry partners.
-          </p>
-          <ul class="list-unstyled">
-            <li><strong>Joint Research Projects:</strong> Work together with our researchers on advanced NLP projects.</li>
-            <li><strong>Workshops and Seminars:</strong> Take part and contribute to workshops and seminars that are organized by the cluster.</li>
-            <li><strong>Study Visits:</strong> Join in study visits to learn from and give contribution to the research environment.</li>
-            <li><strong>Industry Collaboration:</strong> Collaborate with us to use NLP technologies in real-world cases.</li>
-          </ul>
-          <p class="card-text">
-            For more details about how to collaborate, please contact us directly.
-          </p>
-          <!-- <a href="mailto:mehrdad.farahani@chalmers.se" class="btn btn-primary">Contact Us</a> -->
-        </div>
-      </div>
+  <div class="cl-net" id="cl-net">
+    <div class="cl-intents" role="group" aria-label="What did you come for?">
+      <button type="button" data-intent="work" aria-pressed="true">I want to collaborate</button>
+      <button type="button" data-intent="give" aria-pressed="false">I want to contribute</button>
     </div>
-    <!-- Contribute Section -->
-    <div class="col-md-6 mb-4">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h4 class="card-title"><i class="fas fa-hands-helping"></i> How to Contribute</h4>
-          <p class="card-text">
-            Contribute to the WASP NLP Cluster by sharing your expertise, resources, or support our initiatives.
-          </p>
-          <ul class="list-unstyled">
-            <li><strong>Share Research:</strong> Please submit your recent research papers or findings for discussion in our meetings.</li>
-            <li><strong>Host a Session:</strong> You can volunteer to host workshop, reading group, or seminar.</li>
-            <li><strong>Mentor Members:</strong> Provide mentorship to students or young researchers within the cluster.</li>
-            <li><strong>Provide Resources:</strong> Contribute datasets, tools, or funds to support our research work.</li>
-          </ul>
-          <p class="card-text">
-            Your contributions are very important for growth and success of the WASP NLP Cluster.
-          </p>
-          <!-- <a href="mailto:liviaq@kth.se" class="btn btn-secondary">Get Involved</a> -->
-        </div>
-      </div>
-    </div>
+    <ul class="cl-paths" data-group="work">
+      <li><a href="{{ '/contact/?topic=collaborate' | relative_url }}"><strong>Joint research projects</strong><span>Work with our researchers on advanced NLP projects.</span></a></li>
+      <li><a href="{{ '/events/' | relative_url }}"><strong>Workshops and seminars</strong><span>Take part in, and contribute to, the cluster's workshops and seminars.</span></a></li>
+      <li><a href="{{ '/contact/?topic=collaborate' | relative_url }}"><strong>Study visits</strong><span>Visit, learn from the research environment and give something back.</span></a></li>
+      <li><a href="{{ '/contact/?topic=collaborate' | relative_url }}"><strong>Industry collaboration</strong><span>Use NLP technologies on real-world cases with us.</span></a></li>
+    </ul>
+    <ul class="cl-paths" data-group="give" hidden>
+      <li><a href="{{ '/contact/?topic=question' | relative_url }}"><strong>Share research</strong><span>Send your recent papers or findings for discussion in our meetings.</span></a></li>
+      <li><a href="{{ '/events/#host' | relative_url }}"><strong>Host a session</strong><span>Volunteer to run a workshop, reading group or seminar.</span></a></li>
+      <li><a href="{{ '/contact/?topic=question' | relative_url }}"><strong>Mentor members</strong><span>Support students and early-career researchers in the cluster.</span></a></li>
+      <li><a href="{{ '/contact/?topic=question' | relative_url }}"><strong>Provide resources</strong><span>Contribute datasets, tools or funds to our research.</span></a></li>
+    </ul>
   </div>
 
-  <!-- Additional Opportunities and Resources Section -->
-  <div class="row">
-    <div class="col-md-12">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h4 class="card-title"><i class="fas fa-lightbulb"></i> Additional Opportunities</h4>
-          <p class="card-text">
-            Discover more ways to engage with the WASP NLP Cluster and contribute to the broader community:
-          </p>
-          <ul class="list-unstyled">
-            <li><a href="#"><i class="fas fa-link"></i> Join Our Slack Community</a> - Connect with members and stay updated on the latest and announcements.</li>
-            <li><a href="#"><i class="fas fa-link"></i> Become a Guest Speaker</a> - Share your knowledge by speaking  in one of our events or seminars.</li>
-          </ul>
-        </div>
-      </div>
+  <section class="cl-block cl-closing cl-reveal">
+    <h2>Speak at one of our events</h2>
+    <p class="cl-sub">Share what you are working on. Guest speakers are welcome.</p>
+    <div class="cl-actions">
+      <a class="cl-btn cl-btn-main" href="{{ '/contact/?topic=speak' | relative_url }}">Write to us</a>
+      <a class="cl-btn" href="{{ '/#join' | relative_url }}">Add yourself</a>
     </div>
-  </div>
+  </section>
 </div>
+<script src="{{ '/assets/js/pages.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

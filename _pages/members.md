@@ -9,45 +9,32 @@ nav: true
 nav_order: 3
 ---
 
-<section class="jumbotron text-center unshadow bg-light">
-  <div class="container">
-    <h1 class="display-4">{{ page.long_title }}</h1>
-    <p class="lead text-muted">{{ page.description }}</p>
-  </div>
-</section>
+<div class="cl-page">
+  <header class="cl-head">
+    <h1>{{ page.long_title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
 
-<div class="container">
-  <h2 class="section-title text-center py-3">Current Members</h2>
-  <div class="row">
+  <section class="cl-block">
+    <h2>Current members</h2>
     {% assign current_members = site.members | where: "state", "current" %}
-    {% if current_members.size > 0 %}
-      {% for member in current_members %}
-        <div class="col-md-3 text-center mb-4">
-          <img src="{% if member.image %}{{ member.image | relative_url }}{% else %}{{ 'assets/templates/profile.png' | relative_url }}{% endif %}" class="rounded-circle mb-2" alt="{{ member.fullname }}" style="width: 128px; height: 128px;">
-          <h5><a href="{{ member.url | relative_url }}" class="member-name">{{ member.fullname }}</a></h5>
-          <p class="text-muted">{{ member.position }} <br /> {{ member.affiliation }}</p>
-          <p><small>{{ member.pronouns }}</small></p>
-        </div>
-      {% endfor %}
-    {% else %}
-      <p>No current members available at this time.</p>
-    {% endif %}
-  </div>
-</div>
+    {% include members.liquid members=current_members %}
+  </section>
 
-<div class="container mt-5">
-  <h2 class="section-title text-center py-3">Alumni</h2>
-  <div class="row">
+  <section class="cl-block">
+    <h2>Alumni</h2>
     {% assign alumni_members = site.members | where: "state", "alumni" %}
     {% if alumni_members.size > 0 %}
-      {% for member in alumni_members %}
-        <div class="col-md-3 text-center mb-4">
-          <img src="{{ member.image | relative_url }}" class="rounded-circle mb-2" alt="{{ member.fullname }}" style="width: 64px; height: 64px;">
-          <h6><a href="{{ member.url | relative_url }}">{{ member.fullname }}</a></h6>
-        </div>
-      {% endfor %}
+      <ul class="people">
+        {% for member in alumni_members %}
+          <li>
+            {% if member.image and member.image != "" %}<img src="{% if member.image contains '://' %}{{ member.image | escape }}{% else %}{{ member.image | relative_url }}{% endif %}" alt="" width="64" height="64" loading="lazy">{% endif %}
+            <a href="{{ member.url | relative_url }}">{{ member.fullname | escape }}</a>
+          </li>
+        {% endfor %}
+      </ul>
     {% else %}
-      <p>No alumni members available at this time.</p>
+      <p class="cl-empty">No alumni yet.</p>
     {% endif %}
-  </div>
+  </section>
 </div>

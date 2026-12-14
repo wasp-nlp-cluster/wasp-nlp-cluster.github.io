@@ -1,0 +1,48 @@
+<p class="cl-sub">Fill this in and GitHub opens with your profile file ready. Choose <em>Propose new file</em>, then open the pull request. It appears here once a maintainer merges it. You need a free GitHub account.{% if site.join_form_url %} No GitHub? <a href="{{ site.join_form_url }}">Use the form instead</a>.{% endif %}</p>
+<form class="cl-form" id="cl-join" novalidate data-repo="{{ site.cluster_repo }}" data-branch="{{ site.cluster_branch }}">
+  <label>Name<input name="fullname" placeholder="Your full name" autocomplete="name" required maxlength="80"></label>
+  <label>Position
+    <select name="position">
+      <option>PhD Student</option>
+      <option>Industrial PhD Student</option>
+      <option>Postdoc</option>
+      <option>Faculty</option>
+      <option>Researcher</option>
+    </select>
+  </label>
+  <label>University or company<input name="affiliation" placeholder="e.g. Chalmers, KTH, Linköping University" autocomplete="organization" required maxlength="80"></label>
+  <label>Academic email (optional, shown publicly)<input name="email" type="email" placeholder="name@university.se" autocomplete="email" maxlength="120"></label>
+  <label class="cl-wide">What are you working on?<input name="working_on" required maxlength="140" placeholder="e.g. Interpretability of speech models"></label>
+  <fieldset class="cl-wide">
+    <legend>Your areas (optional, up to three)</legend>
+    <div class="cl-chips">
+      {% for field in site.data.fields %}
+        <label><input type="checkbox" name="areas" value="{{ field.id }}"><span>{{ field.name }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <label class="cl-wide">GitHub username (optional, its picture becomes your avatar)<input name="github_username" placeholder="your-username" maxlength="39" autocapitalize="off" spellcheck="false"></label>
+  <details class="cl-wide cl-extra">
+    <summary>More about you (all optional, shown publicly)</summary>
+    <div>
+      <label>Pronouns<input name="pronouns" maxlength="30" placeholder="she/her, he/him, they/them"></label>
+      <label>Website<input name="website" placeholder="https://your-site.se" inputmode="url" autocomplete="url" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>Google Scholar (profile link or ID)<input name="scholar" placeholder="https://scholar.google.com/citations?user=..." maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>LinkedIn (profile link or username)<input name="linkedin" placeholder="https://linkedin.com/in/your-name" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>X (profile link or username)<input name="twitter" placeholder="@yourname" maxlength="200" autocapitalize="off" spellcheck="false"></label>
+      <label>Picture link (instead of your GitHub picture)<input name="image" placeholder="https://your-site.se/photo.jpg" inputmode="url" maxlength="300" autocapitalize="off" spellcheck="false"></label>
+      <div class="cl-wide cl-about">
+        <span id="cl-about-label">About you</span>
+        <textarea name="description" rows="5" maxlength="1200" aria-labelledby="cl-about-label" placeholder="What you study, what you would like to talk about, who you hope to meet."></textarea>
+      </div>
+    </div>
+  </details>
+  <p class="cl-wide cl-error" role="alert"></p>
+  <div class="cl-wide cl-actions">
+    <button class="cl-btn cl-btn-main" type="submit">Continue on GitHub</button>
+    <button class="cl-btn" type="button" id="cl-preview">Preview my file</button>
+  </div>
+  <div class="cl-wide cl-file" id="cl-file" hidden></div>
+</form>
+<script src="{{ '/assets/js/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/join.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

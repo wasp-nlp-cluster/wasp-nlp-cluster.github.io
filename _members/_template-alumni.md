@@ -1,11 +1,17 @@
 ---
 layout: member
 fullname: Emily Johnson
-image: assets/templates/profile.png
+image: # a link to a picture, or leave empty
 position: Docent
+affiliation: Your University
+working_on: One line about your current work
+# up to three of: language, speech, vision, robots, code, neurosymbolic, science, health, safety
+areas: [language]
 state: alumni
 start-date: 2015-09-01
 end-date: 2020-06-30
+# Optional: delete every line below that you do not want on your card.
+# (The example values would be published as they are.)
 pronouns: she/her
 email: emily.johnson@example.com
 scholar_userid: Z0a9vXcAAAAJ

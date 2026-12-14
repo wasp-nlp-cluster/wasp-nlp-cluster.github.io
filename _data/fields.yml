@@ -1,0 +1,11 @@
+# The research areas shown in the homepage intro, the member filter and the join form.
+# "id" is what member files list under `areas:`. The intro draws one wire for each entry; nine fit well.
+- { id: language, name: Language, color: "#2e6fdb" }
+- { id: speech, name: Speech, color: "#c8431d" }
+- { id: vision, name: Vision, color: "#96690a" }
+- { id: robots, name: Robots, color: "#0b7a63" }
+- { id: code, name: Code, color: "#15181c" }
+- { id: neurosymbolic, name: Neuro-symbolic, color: "#7d4f3a" }
+- { id: science, name: Science, color: "#6a4cb8" }
+- { id: health, name: Health, color: "#c03a70" }
+- { id: safety, name: Safety, color: "#1f728a" }

@@ -1,0 +1,36 @@
+{% comment %} JSON-LD (schema.org). Every value goes through jsonify, and "</" is broken up so that no text can end the script early. {% endcomment %}
+{% assign home = '/' | absolute_url %}
+{% capture data %}
+{% if page.url == '/' %}
+  {% assign areas = site.data.fields | map: 'name' %}
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": {{ home | append: '#cluster' | jsonify }}, "name": {{ site.title | jsonify }}, "url": {{ home | jsonify }}, "description": {{ include.text | jsonify }},
+     "knowsAbout": {{ areas | jsonify }}, "sameAs": [{{ 'https://github.com/' | append: site.cluster_repo | jsonify }}],
+     "parentOrganization": {"@type": "Organization", "name": "Wallenberg AI, Autonomous Systems and Software Program", "url": "https://wasp-sweden.org"}},
+    {"@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ home | jsonify }}, "inLanguage": {{ site.lang | jsonify }}}
+  ]}
+{% elsif page.layout == 'event' %}
+  {"@context": "https://schema.org", "@type": "Event", "name": {{ page.title | jsonify }}, "description": {{ include.text | jsonify }}, "url": {{ include.url | jsonify }}, "image": {{ include.image | jsonify }},
+   "startDate": {{ page.start | date_to_xmlschema | jsonify }}, {% if page.end %}"endDate": {{ page.end | date_to_xmlschema | jsonify }}, {% endif %}
+   "eventStatus": "https://schema.org/EventScheduled",
+   {% if page.location_type == 'Online' %}"eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "location": {"@type": "VirtualLocation", "url": {{ include.url | jsonify }}},
+   {% else %}"eventAttendanceMode": "https://schema.org/{% if page.location_type == 'Hybrid' %}Mixed{% else %}Offline{% endif %}EventAttendanceMode", "location": {"@type": "Place", "name": {{ page.location | default: page.location_type | jsonify }}, "address": {{ page.location | default: 'Sweden' | jsonify }}},{% endif %}
+   "organizer": {"@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ home | jsonify }}}}
+{% elsif page.layout == 'member' %}
+  {% capture links %}{% if page.website %}{{ page.website }} {% endif %}{% if page.scholar_userid %}https://scholar.google.com/citations?user={{ page.scholar_userid }} {% endif %}{% if page.github_username %}https://github.com/{{ page.github_username }} {% endif %}{% if page.linkedin_username %}https://www.linkedin.com/in/{{ page.linkedin_username }} {% endif %}{% if page.twitter_username %}https://x.com/{{ page.twitter_username }}{% endif %}{% endcapture %}
+  {% assign links = links | strip | split: ' ' %}
+  {"@context": "https://schema.org", "@type": "ProfilePage", "url": {{ include.url | jsonify }}, "mainEntity":
+    {"@type": "Person", "name": {{ page.fullname | jsonify }}, "jobTitle": {{ page.position | jsonify }},
+     {% if page.affiliation %}"affiliation": {"@type": "Organization", "name": {{ page.affiliation | jsonify }}},{% endif %}
+     {% if page.image and page.image != "" %}"image": {% if page.image contains '://' %}{{ page.image | jsonify }}{% else %}{{ page.image | absolute_url | jsonify }}{% endif %},{% endif %}
+     "memberOf": {"@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ home | jsonify }}},
+     "sameAs": {{ links | jsonify }}}}
+{% elsif page.collection == 'news' %}
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": {{ page.title | jsonify }}, "datePublished": {{ page.date | date_to_xmlschema | jsonify }}, "url": {{ include.url | jsonify }}, "image": {{ include.image | jsonify }},
+   "publisher": {"@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ home | jsonify }}}}
+{% endif %}
+{% endcapture %}
+{% assign data = data | strip %}
+{% if data != "" %}
+  <script type="application/ld+json">{{ data | replace: '</', '<\/' }}</script>
+{% endif %}
