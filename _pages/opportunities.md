@@ -41,4 +41,4 @@ nav_order: 5
     </div>
   </section>
 </div>
-<script src="{{ '/assets/js/cluster/pages.js' | relative_url | bust_file_cache }}"></script>
+<script src="{{ '/assets/js/pages.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

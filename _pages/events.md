@@ -8,8 +8,16 @@ nav_order: 2
 display_categories: [Workshop, Regular Meeting, Reading Group, Conference, Study Trip]
 ---
 
-{% assign upcoming_events = site.data.upcoming_events | sort: 'start' %}
-{% assign previous_events = site.data.previous_events | sort: 'start' | reverse %}
+{% assign now = site.time | date: "%s" | plus: 0 %}
+{% assign all_events = site.events | sort: "start" %}
+{% assign upcoming_count = 0 %}
+{% assign previous_count = 0 %}
+{% for event in all_events %}
+  {% assign starts = event.start | date: "%s" | plus: 0 %}
+  {% assign ends = event.end | date: "%s" | plus: 0 %}
+  {% if starts >= now %}{% assign upcoming_count = upcoming_count | plus: 1 %}{% endif %}
+  {% if ends < now %}{% assign previous_count = previous_count | plus: 1 %}{% endif %}
+{% endfor %}
 
 <div class="cl-page">
   <header class="cl-head">
@@ -20,9 +28,11 @@ display_categories: [Workshop, Regular Meeting, Reading Group, Conference, Study
 
   <section class="cl-block">
     <h2>Coming up</h2>
-    {% if upcoming_events.size > 0 %}
+    {% if upcoming_count > 0 %}
       <ul class="cl-events">
-        {% for event in upcoming_events %}
+        {% for event in all_events %}
+          {% assign starts = event.start | date: "%s" | plus: 0 %}
+          {% if starts < now %}{% continue %}{% endif %}
           <li class="cl-reveal">
             <a href="{{ event.url | relative_url }}">
               <time><b>{{ event.start | date: "%-d" }}</b>{{ event.start | date: "%b %Y" }}</time>
@@ -43,11 +53,14 @@ display_categories: [Workshop, Regular Meeting, Reading Group, Conference, Study
     {% endif %}
   </section>
 
-  {% if previous_events.size > 0 %}
+  {% if previous_count > 0 %}
     <section class="cl-block">
       <h2>Already happened</h2>
       <ul class="cl-list">
-        {% for event in previous_events %}
+        {% assign newest_first = all_events | reverse %}
+        {% for event in newest_first %}
+          {% assign ends = event.end | date: "%s" | plus: 0 %}
+          {% if ends >= now %}{% continue %}{% endif %}
           <li><a href="{{ event.url | relative_url }}"><span>{{ event.title }}</span><small>{{ event.category }}, {{ event.start | date: "%-d %b %Y" }}</small></a></li>
         {% endfor %}
       </ul>
@@ -92,4 +105,4 @@ display_categories: [Workshop, Regular Meeting, Reading Group, Conference, Study
     </div>
   </section>
 </div>
-<script src="{{ '/assets/js/cluster/pages.js' | relative_url | bust_file_cache }}"></script>
+<script src="{{ '/assets/js/pages.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

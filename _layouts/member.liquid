@@ -1,54 +1,42 @@
 ---
 layout: default
 ---
-
-<div class="container mt-5">
-  <div class="row">
-    <div class="col-md-4 text-center">
-      {% if page.image %}
-        <img src="{% if page.image contains '://' %}{{ page.image }}{% else %}{{ page.image | relative_url }}{% endif %}" alt="{{ page.fullname }}" class="rounded-circle mb-4" style="width: 128px; height: 128px;">
-      {% endif %}
-      <h2>{{ page.fullname }}</h2>
-      <p><strong>{{ page.position }}</strong>{% if page.affiliation %}<br>{{ page.affiliation }}{% endif %}</p>
-      <p><small>{{ page.pronouns }}</small></p>
-      <div class="social-links d-flex justify-content-center mt-3">
-        {% if page.email %}
-          <a href="mailto:{{ page.email }}" class="mx-1"><i class="fas fa-envelope"></i></a>
-        {% endif %}
-        {% if page.scholar_userid %}
-          <a href="https://scholar.google.com/citations?user={{ page.scholar_userid }}" target="_blank" class="mx-1"><i class="fab fa-google"></i></a>
-        {% endif %}
-        {% if page.github_username %}
-          <a href="https://github.com/{{ page.github_username }}" target="_blank" class="mx-1"><i class="fab fa-github"></i></a>
-        {% endif %}
-        {% if page.linkedin_username %}
-          <a href="https://linkedin.com/in/{{ page.linkedin_username }}" target="_blank" class="mx-1"><i class="fab fa-linkedin"></i></a>
-        {% endif %}
-        {% if page.twitter_username %}
-          <a href="https://twitter.com/{{ page.twitter_username }}" target="_blank" class="mx-1"><i class="fab fa-twitter"></i></a>
-        {% endif %}
-        {% if page.website %}
-          <a href="{{ page.website }}" target="_blank" class="mx-1"><i class="fas fa-globe"></i></a>
-        {% endif %}
-      </div>
-    </div>
-    <div class="col-md-8">
-      {% if page.working_on %}
-        <h3>Working on</h3>
-        <p>{{ page.working_on | escape }}</p>
-      {% endif %}
-      {% if page.areas %}
-        <p>
-          {% for id in page.areas %}
-            {% assign field = site.data.fields | where: "id", id | first %}
-            {% if field %}<span class="badge badge-light border">{{ field.name }}</span>{% endif %}
-          {% endfor %}
-        </p>
-      {% endif %}
-      <h3>About</h3>
-      <p>{{ page.description | markdownify }}</p>
-      <hr class="mb-5">
-      {{ content | markdownify }}
-    </div>
+<article class="profile">
+  <div>
+    {% if page.image and page.image != "" %}
+      <img src="{% if page.image contains '://' %}{{ page.image | escape }}{% else %}{{ page.image | relative_url }}{% endif %}" alt="{{ page.fullname | escape }}" width="128" height="128">
+    {% else %}
+      <span class="cl-initial" aria-hidden="true">{{ page.fullname | slice: 0 | escape }}</span>
+    {% endif %}
+    <h1>{{ page.fullname | escape }}</h1>
+    <p><strong>{{ page.position | escape }}</strong>{% if page.affiliation %}<br>{{ page.affiliation | escape }}{% endif %}</p>
+    {% if page.pronouns %}<p class="meta">{{ page.pronouns | escape }}</p>{% endif %}
+    <ul class="links">
+      {% if page.email %}<li><a href="mailto:{{ page.email | escape }}">Email</a></li>{% endif %}
+      {% if page.scholar_userid %}<li><a href="https://scholar.google.com/citations?user={{ page.scholar_userid | url_encode }}">Scholar</a></li>{% endif %}
+      {% if page.github_username %}<li><a href="https://github.com/{{ page.github_username | escape }}">GitHub</a></li>{% endif %}
+      {% if page.linkedin_username %}<li><a href="https://linkedin.com/in/{{ page.linkedin_username | escape }}">LinkedIn</a></li>{% endif %}
+      {% if page.twitter_username %}<li><a href="https://twitter.com/{{ page.twitter_username | escape }}">X</a></li>{% endif %}
+      {% if page.website %}<li><a href="{{ page.website | escape }}">Website</a></li>{% endif %}
+    </ul>
   </div>
-</div>
+  <div>
+    {% if page.working_on %}
+      <h2>Working on</h2>
+      <p>{{ page.working_on | escape }}</p>
+    {% endif %}
+    {% if page.areas %}
+      <ul class="tags">
+        {% for id in page.areas %}
+          {% assign field = site.data.fields | where: "id", id | first %}
+          {% if field %}<li>{{ field.name }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if page.description %}
+      <h2>About</h2>
+      {{ page.description | markdownify }}
+    {% endif %}
+    {{ content }}
+  </div>
+</article>

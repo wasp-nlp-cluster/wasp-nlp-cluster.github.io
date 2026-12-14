@@ -1,7 +1,7 @@
 ---
 layout: member
 fullname: Michael Brown
-image: assets/templates/profile.png
+image: # a link to a picture, or leave empty
 position: Research Fellow
 affiliation: Your University
 working_on: One line about your current work

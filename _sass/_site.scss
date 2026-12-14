@@ -1,0 +1,450 @@
+// Homepage, member tiles and forms. Colors and fonts come from _looks.scss.
+// ---------- homepage intro ----------
+.cl-intro {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.72fr) minmax(0, 2fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 18px 0;
+}
+.cl-intro-head {
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 4.2vw, 3.7rem);
+    line-height: 1.02;
+  }
+  .cl-actions {
+    margin-top: 22px;
+  }
+}
+.cl-name {
+  margin: 0 0 14px;
+  color: var(--cl-accent);
+  font-weight: 700;
+}
+.cl-lead {
+  margin: 14px 0 0;
+  max-width: 34ch;
+  color: var(--cl-mute);
+}
+.cl-model {
+  display: flex;
+  flex-direction: column;
+  height: clamp(440px, 68vh, 560px);
+  border: 1px solid var(--cl-line);
+  border-radius: 22px;
+  background: var(--cl-stage);
+  overflow: hidden;
+  box-shadow: 0 24px 60px -40px color-mix(in srgb, var(--cl-ink) 45%, transparent);
+}
+.cl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cl-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1.5px solid var(--cl-line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--cl-ink);
+  font: 700 1rem/1.4 var(--cl-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s $cl-ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+  &:hover {
+    text-decoration: none;
+    color: var(--cl-ink);
+  }
+}
+.cl-btn-main,
+.cl-btn-main:hover {
+  background: var(--cl-accent);
+  border-color: var(--cl-accent);
+  color: #fff;
+}
+.cl-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}
+.cl-out {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 2px 9px;
+  border: 1.5px solid var(--c);
+  border-radius: 99px;
+  background: var(--cl-card);
+  color: var(--cl-ink);
+  font: 700 clamp(12px, 1.1vw, 14px) / 1.5 var(--cl-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity 0.3s,
+    transform 0.16s $cl-ease;
+
+  &:active {
+    transform: translate(-50%, 0) scale(0.95);
+  }
+  &[aria-pressed="true"] {
+    border-color: var(--cl-line);
+    color: var(--cl-mute);
+    text-decoration: line-through;
+  }
+  &.cl-wait {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.cl-cap {
+  flex: none;
+  height: 4em;
+  margin: 0;
+  padding: 10px 18px;
+  border-top: 1px solid var(--cl-line);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 600;
+}
+
+// ---------- sections ----------
+.cl-section {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 104px 18px 0;
+  scroll-margin-top: 64px;
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    line-height: 1.04;
+  }
+  h3 {
+    margin: 44px 0 4px;
+    font-size: 1.5rem;
+  }
+}
+.cl-say p {
+  max-width: 20ch;
+  font-family: var(--cl-display);
+  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  font-weight: var(--cl-weight);
+  line-height: 1.12;
+  letter-spacing: var(--cl-track);
+
+  b {
+    font-weight: inherit;
+    color: var(--cl-accent);
+  }
+}
+// words light up as you scroll through the sentence
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cl-say .cl-word {
+      animation: cl-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 42%;
+    }
+  }
+}
+@keyframes cl-ink {
+  from {
+    opacity: 0.16;
+  }
+}
+.cl-sub,
+.cl-empty {
+  max-width: 62ch;
+  color: var(--cl-mute);
+}
+.cl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+
+  button,
+  label span {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1.5px solid var(--cl-line);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--cl-ink);
+    font: 600 0.95rem/1.4 var(--cl-body);
+    cursor: pointer;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.16s $cl-ease;
+  }
+  button:active,
+  label span:active {
+    transform: scale(0.97);
+  }
+  label {
+    margin: 0;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+  button[aria-pressed="true"],
+  input:checked + span {
+    background: var(--cl-ink);
+    border-color: var(--cl-ink);
+    color: var(--cl-bg);
+  }
+  input:focus-visible + span {
+    outline: 3px solid var(--cl-accent);
+    outline-offset: 2px;
+  }
+}
+.cl-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+
+  li[hidden] {
+    display: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    height: 100%;
+    padding: 18px;
+    border: 1px solid var(--cl-line);
+    border-radius: 14px;
+    background: var(--cl-card);
+    color: var(--cl-ink);
+    transition: transform 0.2s $cl-ease;
+
+    &:hover {
+      text-decoration: none;
+      color: var(--cl-ink);
+    }
+  }
+  img,
+  .cl-initial {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .cl-initial {
+    display: grid;
+    place-items: center;
+    background: var(--cl-tint);
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  span {
+    font-size: 0.9rem;
+    color: var(--cl-mute);
+  }
+  em {
+    font-style: normal;
+    font-size: 0.95rem;
+  }
+  .cl-add a {
+    border-style: dashed;
+    background: transparent;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .cl-members a:hover {
+    transform: translateY(-3px);
+  }
+}
+.cl-ways {
+  margin: 28px 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1.4fr);
+    gap: 8px 32px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--cl-line);
+  }
+  dt {
+    font-family: var(--cl-display);
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    font-weight: var(--cl-weight);
+    letter-spacing: var(--cl-track);
+    line-height: 1;
+    transition:
+      color 0.2s ease,
+      transform 0.25s $cl-ease;
+  }
+  dd {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 1.1rem;
+    color: var(--cl-mute);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .cl-ways div:hover dt {
+    color: var(--cl-accent);
+    transform: translateX(10px);
+  }
+}
+.cl-list {
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cl-line);
+    color: var(--cl-ink);
+    font-size: 1.15rem;
+    span {
+      transition: transform 0.2s $cl-ease;
+    }
+    &:hover {
+      text-decoration: none;
+      color: var(--cl-accent);
+
+      span {
+        transform: translateX(6px);
+      }
+    }
+  }
+  small {
+    color: var(--cl-mute);
+  }
+}
+.cl-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  margin-top: 22px;
+
+  label,
+  legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  input:not([type="checkbox"]),
+  select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--cl-field);
+    border-radius: 10px;
+    background: var(--cl-card);
+    color: var(--cl-ink);
+    font: 400 1rem/1.4 var(--cl-body);
+  }
+  fieldset {
+    min-width: 0;
+  }
+  .cl-chips {
+    margin: 8px 0 0;
+  }
+  .cl-file {
+    font-family: monospace;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--cl-card);
+    border: 1px solid var(--cl-line);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+.cl-wide {
+  grid-column: 1 / -1;
+}
+.cl-error {
+  min-height: 1.4em;
+  margin: 0;
+  color: #b3261e;
+  font-weight: 600;
+}
+.cl-intro :focus-visible,
+.cl-section :focus-visible {
+  outline: 3px solid var(--cl-accent);
+  outline-offset: 3px;
+}
+#join {
+  padding-bottom: 80px;
+}
+.cl-reveal {
+  transition:
+    opacity 0.5s $cl-ease,
+    transform 0.5s $cl-ease;
+
+  &.cl-hidden {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (max-width: 900px) {
+  .cl-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 22px;
+  }
+  .cl-lead {
+    max-width: 52ch;
+  }
+  .cl-model {
+    height: 460px;
+  }
+}
+@media (max-width: 640px) {
+  .cl-form {
+    grid-template-columns: 1fr;
+  }
+  .cl-out {
+    padding: 1px 7px;
+  }
+  .cl-ways div {
+    grid-template-columns: 1fr;
+  }
+  .cl-section {
+    padding-top: 76px;
+  }
+}

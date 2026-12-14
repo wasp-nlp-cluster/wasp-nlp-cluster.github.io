@@ -1,5 +1,5 @@
 ---
-layout: cluster_home
+layout: home
 title: "WASP NLP Cluster"
 permalink: /
 ---
