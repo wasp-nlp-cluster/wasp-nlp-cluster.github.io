@@ -100,6 +100,7 @@ function draw(){
 
 function tell(){
   const gone=F.filter((_,k)=>off[k]).map(f=>f[0]);
+  if($('#cl-cap').animate)$('#cl-cap').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease'});
   $('#cl-cap').textContent=!gone.length?'We study, build and question language models, across all of these.'
     :off[F.findIndex(f=>f[2]==='safety')]?'You switched off safety. Catching that kind of change is why we look inside.'
     :`Without ${gone.join(', ')}, the answer changes. Tap again to restore.`;

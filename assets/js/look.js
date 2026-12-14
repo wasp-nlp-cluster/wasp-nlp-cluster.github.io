@@ -56,7 +56,7 @@
         try {
           localStorage.setItem("cl-" + kind, item[0]);
         } catch (e) {}
-        apply();
+        crossFade();
       };
       row.appendChild(b);
     });
@@ -71,7 +71,29 @@
   toggle.innerHTML = '<span aria-hidden="true">Aa</span><i aria-hidden="true"></i>';
   toggle.setAttribute("aria-haspopup", "true");
   toggle.setAttribute("aria-expanded", "false");
+  /* fetch the fonts when the panel opens, so a pick does not jump from a stand-in font */
+  var warmed = false;
+  function warm() {
+    if (warmed || !document.fonts.load) return;
+    warmed = true;
+    ["Bricolage Grotesque", "Figtree", "Geist", "Geist Mono", "Newsreader", "IBM Plex Mono"].forEach(function (name) {
+      document.fonts.load('400 1em "' + name + '"');
+      document.fonts.load('700 1em "' + name + '"');
+    });
+  }
+  /* old look fades into the new one; browsers without view transitions just switch */
+  var latest = null;
+  function crossFade() {
+    if (!document.startViewTransition) return apply();
+    root.classList.add("cl-switching");
+    var transition = document.startViewTransition(apply);
+    latest = transition;
+    transition.finished.finally(function () {
+      if (latest === transition) root.classList.remove("cl-switching");
+    });
+  }
   function open(yes) {
+    if (yes) warm();
     box.classList.toggle("cl-open", yes);
     toggle.setAttribute("aria-expanded", String(yes));
   }
