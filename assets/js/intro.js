@@ -135,5 +135,5 @@ addEventListener('cl-look',()=>{theme();btns.forEach((b,k)=>b.style.setProperty(
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>layout());
 let visible=true,last=performance.now();
 new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
-(function frame(now){const dt=Math.min(40,now-last);last=now;if(visible){update(dt);physics();draw()}requestAnimationFrame(frame)})(last);
+(function frame(now){const dt=Math.min(40,now-last);last=now;if(visible){update(dt);physics();draw();$('#cl-stage').classList.add('cl-ready')}requestAnimationFrame(frame)})(last);
 })();

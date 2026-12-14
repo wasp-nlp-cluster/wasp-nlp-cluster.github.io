@@ -422,3 +422,69 @@ pre {
     opacity: 0;
   }
 }
+
+// ---------- skeletons: a shimmering shape where something is still loading ----------
+%skeleton {
+  background: linear-gradient(100deg, var(--cl-tint) 35%, var(--cl-line) 50%, var(--cl-tint) 65%) 0 0 / 300% 100%;
+  animation: cl-shimmer 1.4s linear infinite;
+}
+@keyframes cl-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+// photos (see skeleton.js)
+img.cl-loading {
+  @extend %skeleton;
+
+  border-radius: 50%;
+}
+// the model on the home page, shown until its script draws the first frame
+.cl-skel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+
+  i {
+    @extend %skeleton;
+
+    position: absolute;
+    border-radius: 99px;
+    transform: translateX(-50%);
+  }
+  .cl-skel-word {
+    top: 4%;
+    width: 7%;
+    height: 24px;
+  }
+  .cl-skel-wire {
+    top: 18%;
+    bottom: 70px;
+    width: 3px;
+    opacity: 0.6;
+  }
+  .cl-skel-out {
+    bottom: 28px;
+    width: 9%;
+    height: 22px;
+  }
+}
+.cl-ready .cl-skel {
+  opacity: 0;
+  visibility: hidden;
+}
+html:not(.js) .cl-skel {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  img.cl-loading,
+  .cl-skel i {
+    animation: none;
+  }
+}

@@ -13,6 +13,10 @@ layout: default
   </div>
   <div class="cl-model">
     <div class="cl-stage" id="cl-stage">
+        <div class="cl-skel" aria-hidden="true">
+          {% for i in (1..7) %}<i class="cl-skel-word" style="left: {{ i | times: 9 | plus: 14 }}%"></i>{% endfor %}
+          {% for i in (1..8) %}<i class="cl-skel-wire" style="left: {{ i | times: 116 | minus: 23 | divided_by: 10.0 }}%"></i><i class="cl-skel-out" style="left: {{ i | times: 116 | minus: 23 | divided_by: 10.0 }}%"></i>{% endfor %}
+        </div>
       <canvas id="cl-canvas" aria-label="A question flowing through the layers of a model to the cluster's eight research areas"></canvas>
     </div>
     <p class="cl-cap" id="cl-cap" aria-live="polite"></p>
