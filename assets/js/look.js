@@ -2,13 +2,17 @@
   var fonts = [["bricolage", "Bricolage", "\"Bricolage Grotesque\""], ["geist", "Geist", "\"Geist\""], ["journal", "Newsreader", "\"Newsreader\""], ["hanken", "Hanken", "\"Hanken Grotesk\""]];
   var colors = [["blueprint", "Blueprint", "#1d5bb8"], ["jade", "Jade", "#0a7354"], ["vermilion", "Vermilion", "#c2410c"], ["mulberry", "Mulberry", "#8b2a68"]];
   var root = document.documentElement;
-  var link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&family=Geist:wght@400..800&family=Geist+Mono:wght@500..700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400..700&display=swap";
-  link.onload = function () {
-    document.fonts.ready.then(announce);
-  };
-  document.head.appendChild(link);
+  /* the other fonts; the head has already asked for them if one of them was picked */
+  if (!document.getElementById("cl-fonts")) {
+    var link = document.createElement("link");
+    link.id = "cl-fonts";
+    link.rel = "stylesheet";
+    link.href = window.clFonts;
+    link.onload = function () {
+      document.fonts.ready.then(announce);
+    };
+    document.head.appendChild(link);
+  }
 
   function announce() {
     window.dispatchEvent(new Event("cl-look"));
