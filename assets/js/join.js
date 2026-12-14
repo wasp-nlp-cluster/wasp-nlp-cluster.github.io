@@ -65,6 +65,7 @@
     if (!value("affiliation")) return ["affiliation", "Add your university or company."];
     if (value("email") && !form.elements.email.checkValidity()) return ["email", "That email address does not look right."];
     if (!value("working_on")) return ["working_on", "Say in one line what you are working on."];
+    if (value("description").length > 1200) return ["description", "About you is too long. Keep it under 1200 characters."];
     if (value("github_username") && !/^[a-z0-9-]{1,39}$/i.test(value("github_username"))) return ["github_username", "A GitHub username has only letters, numbers and hyphens."];
     var urls = ["website", "image"];
     for (var i = 0; i < urls.length; i++) {

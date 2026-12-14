@@ -375,7 +375,7 @@
   .cl-chips {
     margin: 8px 0 0;
   }
-  .cl-more {
+  .cl-extra {
     summary {
       cursor: pointer;
       font-weight: 600;
@@ -386,6 +386,83 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px 20px;
       margin-top: 16px;
+    }
+  }
+  .cl-about > span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  textarea[hidden] {
+    display: none;
+  }
+  .cl-editor {
+    border: 1.5px solid var(--cl-field);
+    border-radius: 10px;
+    background: var(--cl-card);
+
+    &:focus-within {
+      border-color: var(--cl-accent);
+    }
+  }
+  .cl-tools,
+  .cl-linkbar {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    border-bottom: 1px solid var(--cl-line);
+
+    button {
+      min-width: 34px;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--cl-ink);
+      font: 600 0.9rem/1.4 var(--cl-body);
+      cursor: pointer;
+
+      &:hover,
+      &[aria-pressed="true"] {
+        background: var(--cl-tint);
+      }
+    }
+  }
+  .cl-linkbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--cl-field);
+    border-radius: 7px;
+  }
+  .cl-write {
+    min-height: 130px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 10px 14px;
+    outline: none;
+    overflow-wrap: anywhere;
+
+    // the box around it already shows the focus
+    &:focus-visible {
+      outline: none;
+    }
+
+    &.cl-blank-text::before {
+      content: attr(data-placeholder);
+      float: left;
+      height: 0;
+      color: var(--cl-mute);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    p {
+      margin: 0 0 0.6em;
+    }
+    ul {
+      margin: 0 0 0.6em;
+      padding-left: 1.3em;
     }
   }
   .cl-file {
@@ -444,7 +521,7 @@
 }
 @media (max-width: 640px) {
   .cl-form,
-  .cl-form .cl-more > div {
+  .cl-form .cl-extra > div {
     grid-template-columns: 1fr;
   }
   .cl-out {
