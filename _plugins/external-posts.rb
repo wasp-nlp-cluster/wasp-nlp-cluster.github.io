@@ -33,7 +33,8 @@ module ExternalPosts
         "title" => entry.title,
         "description" => entry.summary,
         "date" => entry.published,
-        "redirect" => entry.url
+        "redirect" => entry.url,
+        "sitemap" => false # the article itself lives on the other site
       )
       site.collections["posts"].docs << doc
     end

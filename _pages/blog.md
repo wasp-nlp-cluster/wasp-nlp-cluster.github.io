@@ -2,6 +2,7 @@
 layout: default
 permalink: /blog/
 title: Blog
+description: "Insightful Horizons: news and academic posts for the WASP NLP Cluster."
 nav: true
 nav_order: 4
 ---
